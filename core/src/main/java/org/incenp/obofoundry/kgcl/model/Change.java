@@ -22,7 +22,7 @@ public abstract class Change extends ChangeLanguageElement {
     private String id;
 
     @TypeDesignator
-    @LinkURI("rdf:type")
+    @LinkURI("http://www.w3.org/1999/02/22-rdf-syntax-ns#type")
     private String type;
 
     @SlotName("was_generated_by")
