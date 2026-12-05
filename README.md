@@ -18,9 +18,8 @@ objects.
 
 The `org.incenp.obofoundry.kgcl.model` package provides the classes that
 make up the object model for KGCL. Those classes are directly derived
-from the LinkML schema that formally describes KGCL (they are generated
-from a [custom LinkML-based generator](linkml/custom-javagen.py)). Those
-classes may be used by those who want to manipulate KGCL objects.
+from the LinkML schema that formally describes KGCL. Those classes may
+be used by those who want to manipulate KGCL objects.
 
 The `org.incenp.obofoundry.kgcl.owl` package provides classes to apply
 KGCL-described changes to a OWL ontology using the OWLAPI.
@@ -90,8 +89,8 @@ As for parsing, you can pass a OWL API `PrefixManager` to the writer to
 condense identifiers into short, “CURIEfied” identifiers.
 
 ### Reading/writing KGCL changes from/to YAML
-Use the `org.incenp.linkml.core.YAMLLoader` object from the LinkML-Java
-runtime:
+Use the `org.incenp.linkml.core.YAMLLoader` object from the [LinkML-Java
+Runtime](https://incenp.org/dvlpt/linkml-java/):
 
 ```java
 import org.incenp.linkml.core.YAMLLoader;
