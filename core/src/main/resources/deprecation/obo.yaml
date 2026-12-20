@@ -8,7 +8,8 @@ removeAnnotationAssertions: true
 rewireAxioms: true
 labelPrefix: obsolete
 annotationValuePrefix: OBSOLETE.
-labelPropertyIRIs:
+labelPropertyIris:
+  - rdfs:label
   - IAO:0000111 # editor preferred term
 preservedAnnotationAssertionPropertyIris:
   - IAO:0000115 # textual definition

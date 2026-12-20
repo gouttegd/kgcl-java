@@ -36,7 +36,9 @@ package org.incenp.obofoundry.kgcl.owl;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import org.incenp.linkml.core.LinkMLRuntimeException;
@@ -277,6 +279,65 @@ public class EntityDeprecatorTest {
 
         // Removed skos:prefLabel annotation (rdfs:label should be preserved)
         expectedRemoved.add(getAnnotation(PREFLABEL_IRI, sultana, "Sultana", "en"));
+
+        util.assertUnsortedIterableEquals(expectedAdded, added);
+        util.assertUnsortedIterableEquals(expectedRemoved, removed);
+    }
+
+    @Test
+    void testRemoveRDFSLabel() {
+        DeprecationProfile profile = new DeprecationProfile();
+        profile.setRemoveAnnotationAssertions(true);
+        profile.setLabelPropertyIris(new ArrayList<>()); // Explicit empty list
+        profile.setLabelPrefix("obsolete");
+        EntityDeprecator deprecator = new EntityDeprecator(ontology, profile);
+        Set<OWLAxiom> removed = new HashSet<>();
+        Set<OWLAxiom> added = new HashSet<>();
+        IRI sultana = util.getIRI("SultanaTopping");
+
+        deprecator.deprecate(sultana, null, null, removed, added);
+
+        Set<OWLAxiom> expectedRemoved = new HashSet<>();
+        Set<OWLAxiom> expectedAdded = new HashSet<>();
+
+        // Added deprecation axiom
+        expectedAdded.add(factory.getDeprecatedOWLAnnotationAssertionAxiom(sultana));
+
+        // Removed skos:prefLabel and rdfs:label
+        expectedRemoved.add(getAnnotation(PREFLABEL_IRI, sultana, "Sultana", "en"));
+        expectedRemoved.add(getAnnotation(LABEL_IRI, sultana, "SultanaTopping", "en"));
+        expectedRemoved.add(getAnnotation(LABEL_IRI, sultana, "CoberturaSultana", "pt"));
+
+        util.assertUnsortedIterableEquals(expectedAdded, added);
+        util.assertUnsortedIterableEquals(expectedRemoved, removed);
+    }
+
+    @Test
+    void testExplicitlySpecifiedLabelProperty() {
+        DeprecationProfile profile = new DeprecationProfile();
+        profile.setRemoveAnnotationAssertions(true);
+        profile.setLabelPropertyIris(List.of(PREFLABEL_IRI.toString()));
+        profile.setLabelPrefix("obsolete");
+        EntityDeprecator deprecator = new EntityDeprecator(ontology, profile);
+        Set<OWLAxiom> removed = new HashSet<>();
+        Set<OWLAxiom> added = new HashSet<>();
+        IRI sultana = util.getIRI("SultanaTopping");
+
+        deprecator.deprecate(sultana, null, null, removed, added);
+
+        Set<OWLAxiom> expectedRemoved = new HashSet<>();
+        Set<OWLAxiom> expectedAdded = new HashSet<>();
+
+        // Added deprecation axiom
+        expectedAdded.add(factory.getDeprecatedOWLAnnotationAssertionAxiom(sultana));
+
+        // Added renamed skos:prefLabel
+        expectedAdded.add(getAnnotation(PREFLABEL_IRI, sultana, "obsolete Sultana", "en"));
+
+        // Removed skos:prefLabel and rdfs:label
+        expectedRemoved.add(getAnnotation(PREFLABEL_IRI, sultana, "Sultana", "en"));
+        expectedRemoved.add(getAnnotation(LABEL_IRI, sultana, "SultanaTopping", "en"));
+        expectedRemoved.add(getAnnotation(LABEL_IRI, sultana, "CoberturaSultana", "pt"));
 
         util.assertUnsortedIterableEquals(expectedAdded, added);
         util.assertUnsortedIterableEquals(expectedRemoved, removed);
