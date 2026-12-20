@@ -36,6 +36,7 @@ package org.incenp.obofoundry.kgcl.owl;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -94,6 +95,7 @@ public class EntityDeprecator {
         factory = ontology.getOWLOntologyManager().getOWLDataFactory();
 
         String labelPrefix = "obsolete ";
+        boolean addRDFSLabel = true;
 
         if ( profile != null ) {
             removeDefAxioms = maybeGetBool(profile.getRemoveLogicalDefinition());
@@ -102,8 +104,12 @@ public class EntityDeprecator {
             onlyLang = profile.getOnlyLanguage();
 
             labelPrefix = maybeGetPrefix(profile.getLabelPrefix());
-            for ( String labelProperty : profile.getLabelPropertyIris(true) ) {
-                annotPrefixes.put(IRI.create(labelProperty), labelPrefix);
+            List<String> labelProperties = profile.getLabelPropertyIris();
+            if ( labelProperties != null ) {
+                addRDFSLabel = false;
+                for ( String labelProperty : labelProperties ) {
+                    annotPrefixes.put(IRI.create(labelProperty), labelPrefix);
+                }
             }
 
             String annotPrefix = maybeGetPrefix(profile.getAnnotationValuePrefix());
@@ -115,7 +121,9 @@ public class EntityDeprecator {
             considerIRI = maybeGetIRI(profile.getAlternateEntityAnnotationPropertyIri());
         }
 
-        annotPrefixes.put(OWLRDFVocabulary.RDFS_LABEL.getIRI(), labelPrefix);
+        if ( addRDFSLabel ) {
+            annotPrefixes.put(OWLRDFVocabulary.RDFS_LABEL.getIRI(), labelPrefix);
+        }
     }
 
     /**
