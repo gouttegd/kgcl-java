@@ -1,3 +1,10 @@
+Changes in kgcl-java-1.0.5
+--------------------------
+
+    * Added support for `NewLabel` type of change.
+    * Update behaviour for the `labelPropertyIris` property in deprecation profiles.
+
+
 Changes in kgcl-java-1.0.4
 --------------------------
 
